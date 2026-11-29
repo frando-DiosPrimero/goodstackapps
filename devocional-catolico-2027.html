@@ -28,14 +28,18 @@
 
     <div id="caja-activacion" style="display: none; margin-top: 24px; padding: 20px; background: #050811; border: 2px solid #22c55e; border-radius: 12px;">
       <p style="color: #4ade80; font-weight: 700; font-size: 17px; margin: 0 0 8px;">¡Pago confirmado! Bienvenido de por vida</p>
-      <p style="color: #cbd5e1; font-size: 14px; margin: 0 0 12px;">Copia este código y pégalo en tu extensión de Chrome para activar tu acceso para siempre:</p>
-      <div style="background: #1e293b; color: #d4af37; font-size: 22px; font-weight: 800; letter-spacing: 2px; padding: 12px; border-radius: 8px; user-select: all;">
+      <p style="color: #cbd5e1; font-size: 14px; margin: 0 0 12px;">Copia este código, guárdalo (o tómale captura) y pégalo en tu extensión de Chrome para activar tu acceso para siempre:</p>
+      <div id="codigo-texto" style="background: #1e293b; color: #d4af37; font-size: 22px; font-weight: 800; letter-spacing: 2px; padding: 12px; border-radius: 8px; user-select: all;">
         DIOS2027
       </div>
+      <button id="btn-copiar-codigo" onclick="copiarCodigo()" style="margin-top: 12px; width: 100%; background: #22c55e; color: #050811; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;">
+        Copiar código
+      </button>
     </div>
 
-    <p style="color: #94a3b8; font-size: 12px; margin: 20px 0 0; line-height: 1.4;">
-      Pago único seguro procesado por Paddle. Garantía de reembolso de 14 días.
+    <p style="color: #94a3b8; font-size: 12px; margin: 20px 0 0; line-height: 1.5;">
+      Pago único seguro procesado por Paddle. Garantía de reembolso de 14 días.<br>
+      ¿Problemas con tu código? Escríbenos a <a href="mailto:frando@gmail.com" style="color: #d4af37; text-decoration: none;">frando@gmail.com</a>
     </p>
   </div>
 
@@ -44,6 +48,7 @@
       token: 'live_1415a79d95acc98f3a1535182d6',
       eventCallback: function(event) {
         if (event.name === 'checkout.completed') {
+          Paddle.Checkout.close();
           document.getElementById('caja-activacion').style.display = 'block';
           document.getElementById('btn-pagar-paddle').style.display = 'none';
         }
@@ -58,6 +63,16 @@
             quantity: 1
           }
         ]
+      });
+    }
+
+    function copiarCodigo() {
+      navigator.clipboard.writeText('DIOS2027').then(function() {
+        var btn = document.getElementById('btn-copiar-codigo');
+        btn.textContent = '¡Código copiado!';
+        setTimeout(function() {
+          btn.textContent = 'Copiar código';
+        }, 2500);
       });
     }
   </script>
